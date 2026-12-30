@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        position: relative;
+      }
+      .bg-grid {
+        position: absolute; inset: 0;
+        background-image:
+          linear-gradient(#e2e8f0 1px, transparent 1px),
+          linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(120deg, rgba(0,0,0,.55), transparent 62%);
+        -webkit-mask-image: linear-gradient(120deg, rgba(0,0,0,.55), transparent 62%);
+      }
+      .glow {
+        position: absolute; right: -120px; top: -140px; width: 560px; height: 560px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(5,150,105,.16), rgba(5,150,105,0) 68%);
+      }
+      .glow-red {
+        position: absolute; left: -160px; bottom: -200px; width: 520px; height: 520px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(220,38,38,.12), rgba(220,38,38,0) 68%);
+      }
+      .wrap { position: relative; padding: 56px 64px; height: 100%; display: flex; flex-direction: column; }
+      .brand { display: flex; align-items: center; gap: 16px; }
+      .brand svg { width: 64px; height: 64px; border-radius: 15px; }
+      .brand-name { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+      .brand-sub { font-size: 15px; font-weight: 600; color: #64748b; letter-spacing: 0.02em; }
+
+      .hero { margin-top: 44px; max-width: 760px; }
+      h1 { font-size: 54px; line-height: 1.18; font-weight: 800; letter-spacing: -0.035em; }
+      h1 .red { color: #dc2626; }
+      h1 .green { color: #059669; }
+      p.sub { margin-top: 20px; font-size: 21px; color: #475569; line-height: 1.5; font-weight: 500; }
+
+      .pills { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 11px 18px; border-radius: 999px; font-size: 16px; font-weight: 700;
+        background: #fff; border: 1px solid #e2e8f0; color: #334155;
+        box-shadow: 0 1px 2px rgba(15,23,42,.05);
+      }
+      .pill .dot { width: 9px; height: 9px; border-radius: 50%; }
+      .pill.red .dot { background: #dc2626; } .pill.green .dot { background: #059669; } .pill.slate .dot { background: #0f172a; }
+
+      .mock {
+        position: absolute; right: 56px; top: 118px; width: 344px;
+        background: #fff; border: 1px solid #e2e8f0; border-radius: 18px;
+        box-shadow: 0 24px 48px rgba(15,23,42,.12), 0 4px 12px rgba(15,23,42,.06);
+        padding: 18px 18px 16px; transform: rotate(1.2deg);
+      }
+      .mock-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+      .mock-title { font-size: 13px; font-weight: 700; color: #475569; }
+      .mock-badge { font-size: 11px; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 9px; border-radius: 999px; }
+      .mock-row { border: 1px solid #e2e8f0; border-radius: 10px; background: #f8fafc; padding: 10px 12px; font-size: 12.5px; line-height: 1.65; margin-bottom: 9px; }
+      .mock-row:last-child { margin-bottom: 0; }
+      .mock-ln { font-size: 10px; color: #94a3b8; font-weight: 700; letter-spacing: .04em; margin-bottom: 3px; }
+      del { background: #fee2e2; color: #b91c1c; text-decoration: line-through; padding: 0 2px; border-radius: 3px; }
+      ins { background: #d1fae5; color: #047857; text-decoration: underline; padding: 0 2px; border-radius: 3px; font-weight: 600; }
+      .risk { border-color: #fde68a; background: #fffbeb; }
+      .risk-tag { display: inline-block; font-size: 10px; font-weight: 700; color: #92400e; background: #fde68a; border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="glow"></div>
+    <div class="glow-red"></div>
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="15" fill="#0F172A"/>
+          <rect x="10" y="8" width="26" height="34" rx="5" fill="#334155"/>
+          <path d="M16 15h11M16 21h7" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="24" y="19" width="30" height="37" rx="5.5" fill="#FFFFFF"/>
+          <path d="M31 28h14" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M16 36h34" stroke="#DC2626" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M31 45h13" stroke="#059669" stroke-width="3.4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">레드라인 <span style="font-weight:700;color:#475569">RedlineKR</span></div>
+          <div class="brand-sub">ZERO-UPLOAD PDF DIFF</div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <h1>계약서·견적서 PDF 변경점,<br><span class="red">빨간줄</span>·<span class="green">초록줄</span>을<br>1초 만에 자동 탐지</h1>
+        <p class="sub">서버 업로드 없이 브라우저 메모리에서만 비교하고,<br>금액·부가세·지급기한·독소조항 변경을 즉시 잡아냅니다.</p>
+      </div>
+
+      <div class="pills">
+        <span class="pill green"><span class="dot"></span>외부 서버 전송 0바이트</span>
+        <span class="pill red"><span class="dot"></span>삭제 빨간줄 · 추가 초록줄</span>
+        <span class="pill slate"><span class="dot"></span>금액·날짜·독소조항 리스크 탐지</span>
+      </div>
+    </div>
+
+    <div class="mock">
+      <div class="mock-head">
+        <span class="mock-title">통합 비교 (Inline Redline)</span>
+        <span class="mock-badge">로컬 처리 · 1ms</span>
+      </div>
+      <div class="mock-row">
+        <div class="mock-ln">L10 · 제3조 (용역 대금)</div>
+        총 용역 대금은 <del>12,000,000원(부가세 포함)</del> <ins>11,000,000원(부가세 별도)</ins>으로 한다.
+      </div>
+      <div class="mock-row risk">
+        <div class="mock-ln">L20 · 제6조 (비밀유지)<span class="risk-tag">날짜·기간</span></div>
+        계약 종료 후 <del>60일</del> <ins>180일</ins> 이내 청구할 수 없다.
+      </div>
+      <div class="mock-row">
+        <div class="mock-ln">L27 · 제9조 (관할법원)<span class="risk-tag">관할법원 변경</span></div>
+        <del>서울중앙지방법원</del> <ins>부산지방법원</ins>을 제1심 관할법원으로 한다.
+      </div>
+    </div>
+  </body>
+</html>

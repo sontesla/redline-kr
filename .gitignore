@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# environment
+.env
+.env*
+!.env.example
+
+# local verification artifacts
+verify/
+
+# OS / editor
+.DS_Store
+*.local
